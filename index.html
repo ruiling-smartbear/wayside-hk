@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沿途小館 · Wayside HK</title>
+<style>
+@font-face{font-family:brush;src:url(mashanzheng.woff2)}@font-face{font-family:pen;src:url(caveat.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e8de;color:#203d36;font:15px 'PingFang HK',sans-serif}
+header,footer,nav,form{display:flex;align-items:center;justify-content:space-between}
+header{padding:12px 5%;height:74px}
+b{font:26px brush,serif}i{font: bold 20px pen;color:#b44730}
+button,a{padding:11px 13px;cursor:pointer;color:inherit;font:inherit;border:0;background:none;text-decoration:none;border-radius:6px}
+button:hover,a:hover{background:#19362b0c}
+main{width:min(92vw,510px,calc(76svh - 100px));min-width:min(92vw,300px);margin:max(6px,calc((100svh - 825px)/2)) auto 0}
+canvas{width:100%;display:block;box-shadow:0 2px 4px #312b1921,0 18px 36px -12px #3e342744;cursor:text;touch-action:pan-y;background:#fffcf2}
+nav{margin:13px 0 7px}nav button{font-size:22px}#info{font-size:14px;border-bottom:1px dotted #80948c;border-radius:0;padding:7px 2px;max-width:73%}
+footer{border-top:1px solid #2543392b;padding-top:13px;gap:2px}
+.primary{background:#214b40;color:white;padding:12px 22px}.primary:hover{background:#133b32}
+dialog{border:0;background:#fffcf2;color:inherit;width:min(94vw,510px);max-height:80svh;padding:22px;border-radius:8px}dialog::backdrop{background:#172b2666}
+h2{font:25px brush;margin:0}p{line-height:1.8}input{width:100%;padding:14px 6px;margin:18px 0;background:none;color:inherit;border:0;border-bottom:1px solid #638277;font-size:17px}
+#list{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#list img{width:100%;height:82px;object-fit:contain}#list button{font-size:13px}#list h3{grid-column:1/-1;margin-bottom:0}
+#notice{text-align:center;font-size:13px;min-height:24px;margin:10px}
+@media(max-width:520px){header{height:64px}b{font-size:22px}i{font-size:17px}button,a{padding:12px 8px}footer{font-size:14px}.primary{padding:12px 17px}}
+</style>
+<header><div><b>沿途小館</b>　<i>Wayside HK</i></div><div><button id="home">石頭</button><button id="all">館藏 ☰</button></div></header>
+<main><canvas id="card" width="1440" height="1800" aria-label="手繪明信片，點按寫一句"></canvas>
+<nav><button id="prev" aria-label="上一張">←</button><button id="info"></button><button id="next" aria-label="下一張">→</button></nav>
+<footer><button id="write">寫一句</button><button id="shuffle">換一句 ↻</button><button id="save">存圖</button><button class="primary" id="share">分享 ↗</button></footer>
+<div id="notice" role="status"></div></main>
+<dialog id="panel"><form method="dialog"><h2 id="heading"></h2><button aria-label="關閉">✕</button></form><div id="content"></div></dialog>
+<dialog id="edit"><form method="dialog"><h2>留一句給他</h2><button>取消</button></form><form id="send"><input id="message" maxlength="44" placeholder="想說的話…" aria-label="想說的話"><button class="primary" style="white-space:nowrap">寫好</button></form></dialog>
+<script src="collection.js"></script><script src="stone.js"></script><script src="street.js"></script><script src="app.js"></script></html>
